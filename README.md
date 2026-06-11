@@ -43,4 +43,5 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to explore
 The goal was to create a highly atmospheric, "diorama-style" aesthetic. By avoiding canvas-based rendering and instead using DOM elements manipulated in CSS 3D space, the project remains highly accessible, text-searchable, and snappy on mobile devices while delivering a surprisingly deep visual experience.
 
 ---
-*Built by Anu Pratap Singh*
+**_Developed by Harsh Pratap Singh (Bade Bhaiya)_**
+
