@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anu Pratap Singh - 3D Interactive Portfolio
 
-## Getting Started
+An immersive, scroll-driven 3D portfolio built with Next.js, React, pure CSS 3D transforms, and GSAP. 
 
-First, run the development server:
+This project explores an innovative approach to web design by creating a fully 3D interactive "house" experience without relying on heavy WebGL libraries like Three.js. Instead, the entire 3D world is constructed using scalable vector graphics (SVG) for the architecture and pure CSS `transform-style: preserve-3d` for the spatial environments.
+
+## ✨ Features
+
+- **Cinematic 3D Scroll**: The entire experience is driven by user scrolling. The camera smoothly pushes forward, the front doors swing open, and you enter a 3D hallway leading to different rooms.
+- **Pure CSS 3D Geometry**: The interior gallery is constructed mathematically using CSS perspective and 3D plane translations (`rotateY`, `translateZ`, etc.).
+- **Dynamic SVG Architecture**: The exterior house facade is drawn using highly optimized, resolution-independent SVGs complete with custom brick textures, volumetric light beams, and glowing neon signs.
+- **Immersive Lighting & Aesthetics**: Features a beautiful dark mode aesthetic with twinkling starfields, soft yellow street lamps, and glowing windows.
+- **Performant Animations**: Powered by GSAP and `ScrollTrigger` for buttery smooth, physics-based scroll scrubbing.
+
+## 🚀 Getting Started
+
+First, ensure you have Node.js installed, then clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/harshu0001/anupratapsingh.git
+cd anupratapsingh
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to explore the 3D portfolio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Library**: [React 19](https://react.dev/)
+- **Styling**: Vanilla CSS (CSS Variables, 3D Transforms)
+- **Animation**: [GSAP](https://gsap.com/) & ScrollTrigger
+- **Graphics**: Raw Inline SVG
 
-## Learn More
+## 🎨 Design Notes
 
-To learn more about Next.js, take a look at the following resources:
+The goal was to create a highly atmospheric, "diorama-style" aesthetic. By avoiding canvas-based rendering and instead using DOM elements manipulated in CSS 3D space, the project remains highly accessible, text-searchable, and snappy on mobile devices while delivering a surprisingly deep visual experience.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Built by Anu Pratap Singh*
