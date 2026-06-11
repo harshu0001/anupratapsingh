@@ -1,0 +1,999 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (DARK MONOCHROMATIC ARCHITECTURAL BLUEPRINT)
+   ========================================================================== */
+
+:root {
+    /* Color Palette */
+    --color-bg: #000000;
+    --color-card-bg: #09090b;
+    --color-text: #ffffff;
+    --color-gray-light: #18181b;
+    --color-gray-md: #27272a;
+    --color-gray-dark: #71717a;
+    --color-border: #ffffff;
+    
+    --font-inter: "Inter", sans-serif;
+    --font-playfair: "Playfair Display", serif;
+    --font-architects: "Architects Daughter", cursive;
+}
+
+/* Reset & Base Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: auto;
+}
+
+.starfield-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    background-image: 
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+        radial-gradient(1px 1px at 50px 160px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2px 2px at 180px 10px, #fff, transparent),
+        radial-gradient(1px 1px at 210px 150px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 250px 90px, #fff, transparent),
+        radial-gradient(2px 2px at 280px 190px, rgba(255,255,255,0.7), transparent);
+    background-size: 300px 300px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(15px); }
+}
+
+@keyframes rise {
+    0% { transform: translateY(0px) scale(1); opacity: 0.8; }
+    100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+    70% { opacity: 0.9; }
+}
+
+.cloud-1 { animation: float 12s ease-in-out infinite; }
+.cloud-2 { animation: float 18s ease-in-out infinite reverse; }
+.cloud-3 { animation: float 15s ease-in-out infinite 2s; }
+
+.smoke-1 { animation: rise 3s ease-in infinite; }
+.smoke-2 { animation: rise 3s ease-in infinite 1.5s; }
+
+.window-glow, .lamp-glow { animation: flicker 4s infinite alternate; }
+
+/* ==========================================================================
+   ARCHITECTURAL PRELOADER (SPLIT GATE REVEAL)
+   ========================================================================== */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #09090b;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease 1s, visibility 0.8s ease 1s;
+    overflow: hidden;
+}
+
+#preloader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    background-color: rgba(9, 9, 11, 0);
+    transition: background-color 0.4s ease, opacity 0.8s ease 1.2s, visibility 0.8s ease 1.2s;
+}
+
+.preloader-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.left-slide, .right-slide {
+    transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+    will-change: transform;
+}
+
+.line-slide {
+    transition: opacity 0.6s ease;
+}
+
+#preloader.fade-out .left-slide {
+    transform: translateX(-100%);
+}
+
+#preloader.fade-out .right-slide {
+    transform: translateX(100%);
+}
+
+#preloader.fade-out .line-slide {
+    opacity: 0;
+}
+
+.preloader-content {
+    text-align: center;
+    max-width: 400px;
+    padding: 20px;
+    position: relative;
+    z-index: 20;
+    color: var(--color-text);
+    transition: opacity 0.6s ease;
+}
+
+#preloader.fade-out .preloader-content {
+    opacity: 0;
+}
+
+.preloader-title {
+    font-family: var(--font-playfair);
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+}
+
+.preloader-subtitle {
+    font-family: var(--font-architects);
+    font-size: 0.95rem;
+    color: var(--color-gray-dark);
+    margin-bottom: 24px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-gray-md);
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-text);
+    transition: width 0.1s linear;
+}
+
+.progress-text {
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   HEADER & FLOATING NAVIGATION
+   ========================================================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.logo {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-text);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.shortcut-nav {
+    display: flex;
+    gap: 30px;
+    pointer-events: auto;
+}
+
+.nav-shortcut {
+    background: none;
+    border: none;
+    font-family: var(--font-inter);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    cursor: pointer;
+    position: relative;
+    padding: 5px 0;
+    transition: opacity 0.3s;
+}
+
+.nav-shortcut::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-text);
+    transition: width 0.3s ease;
+}
+
+.nav-shortcut:hover::after {
+    width: 100%;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.indicator-text {
+    font-family: var(--font-architects);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--color-gray-dark);
+}
+
+.mouse {
+    width: 20px;
+    height: 32px;
+    border: 1px solid var(--color-text);
+    border-radius: 10px;
+    position: relative;
+}
+
+.wheel {
+    width: 2px;
+    height: 6px;
+    background-color: var(--color-text);
+    border-radius: 1px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll-wheel 1.5s infinite;
+}
+
+@keyframes scroll-wheel {
+    0% { top: 6px; opacity: 1; }
+    50% { top: 12px; opacity: 0; }
+    100% { top: 6px; opacity: 1; }
+}
+
+/* ==========================================================================
+   3D VIEWPORT & VIEW SCENE SETUP
+   ========================================================================== */
+#viewport {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    perspective: 800px;
+    background-color: var(--color-bg);
+}
+
+#scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 10vh;
+    transform-style: preserve-3d;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.world-3d {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Scroll spacer height */
+#scroll-container {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.scroll-spacer {
+    height: 600vh;
+}
+
+/* ==========================================================================
+   1. HOUSE FACADE & DOORS (Z = 0)
+   ========================================================================== */
+.house-facade {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    left: 0; top: 0;
+    transform-style: preserve-3d;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Wall pieces surrounding a 240x360 hole for the door */
+.facade-wall {
+    position: absolute;
+    background-color: #000;
+}
+.wall-top { top: -200vh; left: -200vw; width: 500vw; height: calc(200vh + 50vh - 180px + 2px); }
+.wall-bottom { bottom: -200vh; left: -200vw; width: 500vw; height: calc(200vh + 50vh - 180px + 2px); }
+.wall-left { top: calc(50vh - 180px - 2px); left: -200vw; width: calc(200vw + 50vw - 120px + 2px); height: calc(360px + 4px); }
+.wall-right { top: calc(50vh - 180px - 2px); right: -200vw; width: calc(200vw + 50vw - 120px + 2px); height: calc(360px + 4px); }
+
+.house-svg-wrapper {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    pointer-events: none;
+    z-index: 12;
+}
+
+.doors-container {
+    position: absolute;
+    top: calc(50% - 180px);
+    left: calc(50% - 120px);
+    width: 240px;
+    height: 360px;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    z-index: 15;
+    transform: translateZ(2px);
+}
+
+.house-door-panel {
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 360px;
+    background-color: #000;
+    border: 3px solid #fff;
+    transform-style: preserve-3d;
+    will-change: transform;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.house-door-panel.left {
+    left: 0;
+    transform-origin: left;
+    border-right-width: 1.5px;
+}
+.house-door-panel.right {
+    right: 0;
+    transform-origin: right;
+    border-left-width: 1.5px;
+}
+.house-door-grid {
+    width: 80px; height: 280px;
+    border: 2px dashed rgba(255,255,255,0.4);
+}
+.house-door-knob {
+    position: absolute;
+    width: 12px; height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.house-door-panel.left .house-door-knob { right: 12px; }
+.house-door-panel.right .house-door-knob { left: 12px; }
+
+/* ==========================================================================
+   2. 3D CORRIDOR
+   ========================================================================== */
+.corridor {
+    position: absolute;
+    width: 100vw; height: 100vh;
+    left: 0; top: 0;
+    transform-style: preserve-3d;
+    z-index: 5;
+}
+
+.corridor-wall {
+    position: absolute;
+    background-color: #000;
+    border: 2px solid rgba(255,255,255,0.3);
+    background-image: linear-gradient(rgba(255,255,255,0.15) 2px, transparent 2px),
+                      linear-gradient(90deg, rgba(255,255,255,0.15) 2px, transparent 2px);
+    background-size: 150px 150px;
+    background-position: center bottom;
+    transform-style: preserve-3d;
+}
+
+.left-wall {
+    width: 6000px; height: 700px;
+    transform-origin: center center;
+    left: calc(50% - 3000px); top: calc(50% - 350px);
+    transform: translateX(-500px) translateZ(-3000px) rotateY(90deg);
+}
+.right-wall {
+    width: 6000px; height: 700px;
+    transform-origin: center center;
+    left: calc(50% - 3000px); top: calc(50% - 350px);
+    transform: translateX(500px) translateZ(-3000px) rotateY(-90deg);
+}
+.floor {
+    width: 1000px; height: 6000px;
+    transform-origin: center center;
+    left: calc(50% - 500px); top: calc(50% - 3000px);
+    transform: translateY(350px) translateZ(-3000px) rotateX(90deg);
+}
+.ceiling {
+    width: 1000px; height: 6000px;
+    transform-origin: center center;
+    left: calc(50% - 500px); top: calc(50% - 3000px);
+    transform: translateY(-350px) translateZ(-3000px) rotateX(-90deg);
+}
+.end-wall {
+    width: 1000px; height: 700px;
+    left: calc(50% - 500px); top: calc(50% - 350px);
+    transform: translateZ(-6000px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: none;
+}
+
+/* ==========================================================================
+   ROOM GATES (ON THE WALLS)
+   ========================================================================== */
+.room-gate {
+    position: absolute;
+    bottom: 0;
+    width: 400px;
+    height: 550px;
+    background-color: #000;
+    border: 4px solid #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    transform-style: preserve-3d;
+    pointer-events: auto;
+}
+.room-gate:hover {
+    background-color: #111;
+    transform: translateZ(15px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+.gate-door-inner {
+    width: 320px;
+    height: 470px;
+    border: 2px dashed rgba(255,255,255,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+.gate-title {
+    font-family: var(--font-playfair);
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transform: translateZ(20px);
+    text-shadow: 2px 2px 0px #000;
+}
+
+/* ==========================================================================
+   ROOM PAGES OVERLAYS
+   ========================================================================== */
+.room-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-bg);
+    z-index: 500;
+    opacity: 0;
+    pointer-events: none;
+    overflow-y: auto;
+    padding: 80px 40px;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.room-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.room-blueprint-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.room-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.exit-room-btn {
+    position: fixed;
+    top: 30px;
+    left: 40px;
+    z-index: 600;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 10px 18px;
+    font-family: var(--font-inter);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.exit-room-btn:hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    transform: translateX(-4px);
+}
+
+.exit-room-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.grid-split {
+    display: grid;
+    grid-template-columns: 1.2fr 1.8fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.room-column {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.room-header-block {
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+}
+
+.room-header-block.centered {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+.room-section-tag {
+    font-family: var(--font-architects);
+    font-size: 0.85rem;
+    color: var(--color-gray-dark);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.room-title {
+    font-family: var(--font-playfair);
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.room-subtitle {
+    font-size: 1rem;
+    color: var(--color-gray-dark);
+    margin-top: 10px;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--color-gray-md);
+    padding-bottom: 8px;
+}
+
+.info-title svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* About Room */
+.profile-frame {
+    border: 2px solid var(--color-border);
+    padding: 15px;
+    background-color: var(--color-bg);
+}
+
+.profile-image-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-gray-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text);
+    background-color: var(--color-gray-light);
+}
+
+.frame-label {
+    text-align: center;
+    margin-top: 15px;
+    font-family: var(--font-architects);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.profile-bio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-gray-dark);
+}
+
+.education-item {
+    padding-left: 15px;
+    border-left: 2px solid var(--color-border);
+}
+
+.edu-date {
+    font-family: var(--font-architects);
+    font-size: 0.85rem;
+    color: var(--color-gray-dark);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.edu-degree {
+    font-family: var(--font-playfair);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.edu-school {
+    font-size: 0.95rem;
+    color: var(--color-gray-dark);
+    margin-bottom: 8px;
+}
+
+.edu-grade {
+    font-size: 0.9rem;
+}
+
+.achievements-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.achievements-list li {
+    padding-left: 15px;
+    border-left: 2px solid var(--color-gray-md);
+}
+
+.ach-head {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 1.05rem;
+}
+
+.ach-desc {
+    font-size: 0.9rem;
+    color: var(--color-gray-dark);
+    line-height: 1.5;
+}
+
+.contact-details-compact p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--color-gray-dark);
+}
+
+.contact-details-compact a {
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-gray-md);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+}
+
+.contact-details-compact a:hover {
+    border-color: var(--color-text);
+}
+
+.philosophy-text {
+    font-family: var(--font-playfair);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-text);
+    border-left: 3px solid var(--color-border);
+    padding-left: 20px;
+}
+
+/* Skills Room */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.skill-card {
+    border: 1px solid var(--color-gray-md);
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-border);
+}
+
+.skill-icon {
+    margin-bottom: 20px;
+    color: var(--color-text);
+}
+
+.skill-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.skill-name {
+    font-family: var(--font-playfair);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.skill-desc {
+    font-size: 0.9rem;
+    color: var(--color-gray-dark);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.skill-level-bar {
+    width: 100%;
+    height: 4px;
+    background-color: var(--color-gray-md);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.skill-level {
+    height: 100%;
+    background-color: var(--color-text);
+}
+
+.skill-percentage {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Experience Room */
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 24px;
+    width: 2px;
+    background-color: var(--color-gray-md);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 60px;
+    margin-bottom: 40px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 19px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-border);
+    z-index: 2;
+}
+
+.timeline-card {
+    border: 1px solid var(--color-gray-md);
+    background-color: var(--color-card-bg);
+    padding: 25px 30px;
+    transition: border-color 0.3s;
+}
+
+.timeline-card:hover {
+    border-color: var(--color-border);
+}
+
+.timeline-date {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--color-gray-dark);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.timeline-title {
+    font-family: var(--font-playfair);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.timeline-company {
+    font-family: var(--font-architects);
+    font-size: 1rem;
+    color: var(--color-border);
+    margin-bottom: 15px;
+}
+
+.timeline-bullets {
+    padding-left: 18px;
+    color: var(--color-gray-dark);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.timeline-bullets li {
+    margin-bottom: 8px;
+}
+
+/* Contact Room Styles */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    border: 1px solid var(--color-gray-md);
+    background-color: var(--color-card-bg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-border);
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.contact-label {
+    font-family: var(--font-architects);
+    font-size: 1rem;
+    color: var(--color-gray-dark);
+    margin-bottom: 10px;
+}
+
+.contact-value {
+    font-family: var(--font-playfair);
+    font-size: 1.3rem;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.contact-value:hover {
+    border-color: var(--color-text);
+}
